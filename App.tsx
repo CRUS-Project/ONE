@@ -1,4 +1,3 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
@@ -14,7 +13,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <View style={styles.root}>
-        <StatusBar style="light" />
+        <StatusBar style="dark" />
         {introDone ? <MainScreen /> : <SplashIntro onFinish={() => setIntroDone(true)} />}
       </View>
     </SafeAreaProvider>
@@ -56,11 +55,6 @@ function MainScreen() {
 
   return (
     <View style={styles.root}>
-      <LinearGradient
-        colors={['#141416', '#050505', '#000000']}
-        locations={[0, 0.45, 1]}
-        style={StyleSheet.absoluteFill}
-      />
       <Animated.View
         style={[
           styles.root,

@@ -1,8 +1,17 @@
 import { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
-import { colors } from '../theme/colors';
+import { LinearGradient } from 'expo-linear-gradient';
+import { brandGradient, colors } from '../theme/colors';
+import GradientText from './GradientText';
 
 const LETTERS = ['O', 'N', 'E'];
+
+// Her harf, sürekli bir geçiş oluşturacak şekilde paletin bir bölümünü taşır.
+const LETTER_GRADIENTS: [string, string][] = [
+  [brandGradient[0], brandGradient[1]],
+  [brandGradient[1], brandGradient[2]],
+  [brandGradient[2], brandGradient[3]],
+];
 
 type Props = { onFinish: () => void };
 
@@ -41,29 +50,31 @@ export default function SplashIntro({ onFinish }: Props) {
       <Animated.View style={[styles.center, wordStyle]}>
         <View style={styles.word}>
           {LETTERS.map((char, i) => (
-            <Animated.Text
+            <Animated.View
               key={char}
-              style={[
-                styles.letter,
-                {
-                  opacity: letters[i],
-                  transform: [
-                    { translateY: letters[i].interpolate({ inputRange: [0, 1], outputRange: [18, 0] }) },
-                    { scale: letters[i].interpolate({ inputRange: [0, 1], outputRange: [0.92, 1] }) },
-                  ],
-                },
-              ]}
+              style={{
+                marginHorizontal: 10,
+                opacity: letters[i],
+                transform: [
+                  { translateY: letters[i].interpolate({ inputRange: [0, 1], outputRange: [18, 0] }) },
+                  { scale: letters[i].interpolate({ inputRange: [0, 1], outputRange: [0.92, 1] }) },
+                ],
+              }}
             >
-              {char}
-            </Animated.Text>
+              <GradientText colors={LETTER_GRADIENTS[i]} style={styles.letter}>
+                {char}
+              </GradientText>
+            </Animated.View>
           ))}
         </View>
-        <Animated.View
-          style={[
-            styles.line,
-            { opacity: line, transform: [{ scaleX: line }] },
-          ]}
-        />
+        <Animated.View style={[styles.line, { opacity: line, transform: [{ scaleX: line }] }]}>
+          <LinearGradient
+            colors={brandGradient}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={StyleSheet.absoluteFill}
+          />
+        </Animated.View>
       </Animated.View>
     </View>
   );
@@ -81,15 +92,14 @@ const styles = StyleSheet.create({
   letter: {
     color: colors.textPrimary,
     fontSize: 64,
-    fontWeight: '200',
+    fontWeight: '300',
     letterSpacing: 0,
-    marginHorizontal: 10,
   },
   line: {
     marginTop: 18,
     width: 56,
-    height: StyleSheet.hairlineWidth * 2,
-    backgroundColor: 'rgba(255,255,255,0.55)',
+    height: 2,
     borderRadius: 1,
+    overflow: 'hidden',
   },
 });

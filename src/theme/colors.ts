@@ -1,12 +1,15 @@
 export const colors = {
-  background: '#000000',
-  surface: '#0E0E10',
-  panel: 'rgba(22, 22, 24, 0.96)',
-  panelBorder: 'rgba(255, 255, 255, 0.07)',
-  indicator: 'rgba(255, 255, 255, 0.08)',
-  textPrimary: '#FFFFFF',
-  textSecondary: '#8A8A8F',
-  iconActive: '#FFFFFF',
-  iconInactive: '#6E6E73',
-  hairline: 'rgba(255, 255, 255, 0.06)',
+  background: '#FFFFFF',
+  surface: '#F6F6F8',
+  panel: '#FFFFFF',
+  panelBorder: 'rgba(0, 0, 0, 0.05)',
+  indicator: '#F1F1F4',
+  textPrimary: '#111114',
+  textSecondary: '#8E8E93',
+  iconActive: '#111114',
+  iconInactive: '#A8A8AE',
+  hairline: 'rgba(0, 0, 0, 0.06)',
 };
+
+/** ONE marka renk geçişi: turkuaz → mavi → mor → pembe */
+export const brandGradient = ['#2DD4BF', '#3B82F6', '#8B5CF6', '#F472B6'] as const;
